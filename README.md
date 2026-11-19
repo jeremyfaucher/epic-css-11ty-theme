@@ -1,12 +1,17 @@
 # Epic CSS Eleventy starter
 
-For new demo content and copy reviews, follow the [demo-copy workflow](DEMO-COPY.md).
-
 This is the starter/blog consumer of the `epic-css` npm library, not the library source or the documentation site. See the [workspace map](../README.md) for shared build/filter behavior, release ownership and hosting uncertainties.
 
 **Changelog:** see the [Epic CSS changelog](https://epiccss.com/docs/changelog/) for the `epic-css` release history.
 
 ## Unreleased theme changes
+
+- Featured homepage post now uses `grid grid-md-1fr-1fr gap-40`, stacking on small screens without percentage-width wrappers. Intro sections use inline `max-width: 776px` (matching the category introduction cap): the first remains centered and the second left aligned. Responsive percentage-width utilities are retired from shared Sass.
+- Recent posts and category listings use `grid-md-1fr-1fr`: one column below 820px and two equal columns above, keeping the sidebar's narrower post area readable. The fixed-minimum auto-fit helpers are removed. Shared `$grid-patterns` settings now select only needed breakpoint/track combinations; `$sidebar-widths` remains independent.
+
+- Footer now uses `flex-md-row` in place of the former medium-prefixed row class; the homepage featured post uses grid tracks instead. The footer direction still changes at 820px; `flex` enables display separately. Shared responsive row names are now `flex-xs-row`, `flex-sm-row`, `flex-md-row`, `flex-lg-row`, and `flex-xl-row`.
+
+- Blog category links use `btn btn-secondary btn-sm` in a wrapping row with 12px gaps. The visible Categories heading is removed; the aside keeps an accessible label, and destinations and current-page attributes are preserved. Small buttons use 12px text, 18px line-height, and 6px vertical / 12px horizontal padding; default button sizing is unchanged.
 
 - Added static Harbor (default), Dusk and Neon Sass palette choices; theme version remains 1.0.1.
 
@@ -14,8 +19,7 @@ This is the starter/blog consumer of the `epic-css` npm library, not the library
 
 This theme update centralizes category collections, introductions, breadcrumbs and
 landing-page metadata in shared data. Blog and category listings now have a
-responsive category sidebar. Demo copy explains theme behavior and basic design
-principles; [DEMO-COPY.md](DEMO-COPY.md) documents how to write and check future copy.
+responsive category sidebar.
 The theme version is separate from the `epic-css` dependency version. This note
 describes the local changes; it does not indicate a published release.
 
@@ -94,22 +98,14 @@ explicit metadata branches. Site identity stays in `src/_data/site.json`.
 headings and the introduction sit above both columns. Only the intro paragraph
 has inline `max-width: 776px;`; its `mb-40` spacing separates it from the grid.
 
-The grid uses `grid grid-sidebar-right-268 gap-40 items-start`. Below 1040px it
-stacks the sidebar after the post list; at 1040px and wider it uses
-`minmax(0, 1fr) 268px`. The main post grid keeps its adaptive `grid-col-3`,
+The grid uses `grid grid-sidebar-right-lg-268px gap-40 items-start`. Below 960px it
+stacks the sidebar after the post list; at 960px and wider it uses
+`minmax(0, 1fr) 268px`. The main post grid uses `grid-md-1fr-1fr`,
 `gap-32`, `p-0` and `m-0` classes. The reusable sidebar reads category names and
 URLs from data and marks the current category link with `aria-current="page"`.
 Post detail layouts are separate. The theme sets `$container-width: 1060px` in
 `src/my-epic-css/_custom.scss`, before importing the shared library; the workshop
 and library container defaults are unchanged.
-
-## Demo copy checks
-
-Follow [DEMO-COPY.md](DEMO-COPY.md) for topic selection, factual checks, tone and
-length. Run `npm run check:copy`, then `npm run build-production`, then
-`npm run check:copy -- --output`. The checker scans source content and generated
-HTML for common Latin and English filler. Read and preview the result too: the
-phrase check cannot assess factual accuracy, layout fit or accessibility.
 
 ## Install and preview
 
@@ -132,15 +128,23 @@ manifest and lockfile in a separate dependency update before relying on a fresh
 
 ## Commands quick reference
 
+Local maintainer automation lives in ignored `/scripts-dev/`, not `/scripts/`.
+The shipped npm commands below do not depend on it. Consumers may create and
+track their own `scripts/` folder. Production browser code stays in `src/assets/`.
+See [AGENTS.md](AGENTS.md) for the contributor automation convention.
+
+Maintainers can optionally run `node scripts-dev/test-palettes.cjs` in this
+workspace. The checker is local to this workspace.
+
 Run these commands from `epic-css-11ty-theme`, where this project's `package.json` lives.
 
-**For everyday editing, use `npm start`.** Leave that terminal running, open the local URL it prints, and save changes under `src`. Eleventy rebuilds the pages as you edit. If a change does not appear, check the terminal for errors, refresh the browser, and confirm you edited the template or heading used on that page. `_site` contains generated output that subsequent builds can overwrite. Local changes do not update a deployed website.
+**For everyday editing, use `npm start`.** npm first runs `prestart` to compile Sass once, then starts `watch:eleventy` and `watch:sass` together. Leave the terminal running, open the local URL it prints, and save changes under `src`. Eleventy rebuilds pages as you edit, and Sass recompiles the stylesheet when its source changes. If a change does not appear, check the terminal for errors, refresh the browser, and confirm you edited the template or heading used on that page. `_site` contains generated output that subsequent builds can overwrite. Local changes do not update a deployed website.
 
 | Command | What it does | When to use it |
 | --- | --- | --- |
-| `npm start` (also `npm run start`) | Automatically runs `prestart`, then starts both `watch:*` scripts in parallel. | Everyday local development: preview pages while editing HTML, templates, Markdown, or Sass. Stop with Ctrl+C. |
+| `npm start` (also `npm run start`) | Automatically runs `prestart`, then starts `watch:eleventy` and `watch:sass` in parallel. | Preview pages while editing HTML, templates, Markdown, or Sass. Stop with Ctrl+C. |
 | `npm run prestart` | Compiles `src/my-epic-css/index.scss` into `src/_includes/style.css` once. npm also runs this automatically before `start`; a failure prevents the watchers from starting. | Compile full CSS once without launching a server. |
-| `npm run watch:start` | Runs `eleventy --serve`: watches source files, rebuilds pages, and serves the local preview. | Run only the page watcher/server. It does not compile Sass. |
+| `npm run watch:eleventy` | Runs `eleventy --serve`: watches source files, rebuilds pages, and serves the local preview. | Run only the page watcher/server. It does not compile Sass. |
 | `npm run watch:sass` | Watches Sass and recompiles `src/_includes/style.css` when it changes. | Run only the Sass watcher. It does not serve or generate pages. |
 | `npm run build-production` | Runs Eleventy once, generating `_site` and copying configured assets using the existing CSS include. | Build pages separately after preparing CSS. It does not compile Sass or filter CSS. |
 | `npm run epic-build` | Compiles full Sass into `src/my-epic-css/pre-light.css` and copies it to `src/_includes/style.css`. | Prepare full CSS before filtering, or restore full CSS for debugging. |
@@ -173,8 +177,8 @@ Run `npm run prestart` to rebuild the CSS include and `npm run build-production`
 to render pages, or use `npm start` for development. The workspace sync watcher
 also recompiles after local Sass edits but never copies the workshop's custom
 file over this one. Presets here are site-owned: customize/copy them manually.
-`npm run test:palettes` compiles and builds all three in temporary output without
-changing the active selector or interrupting that watcher.
+The optional local-only `node scripts-dev/test-palettes.cjs` check compiles and
+builds all three in temporary output without changing the active selector.
 
 | Sass variable | Effect in generated CSS |
 | --- | --- |
@@ -194,7 +198,7 @@ Palette overrides depend on the installed library honoring Sass defaults. Check 
 ## Small color change and production check
 
 1. Select a named preset in `_custom.scss`, or edit the role values inside that preset, keeping the palette consistent.
-2. Compile once, then `npm start`. Inspect home, about and blog pages, text/background contrast, links/hover, and code blocks. Palette comments about readability are not contrast measurements.
+2. Run `npm start` to compile Sass and preview the site. Inspect home, about and blog pages, text/background contrast, links/hover, and code blocks. Palette comments about readability are not contrast measurements.
 3. Stop the watchers, then run sequentially:
 
 ```sh

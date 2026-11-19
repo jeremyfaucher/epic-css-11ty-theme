@@ -3,18 +3,18 @@ layout: 'base.njk'
 tag: home-page
 ---
 <section>
-<div class="text-center margin-auto md-w-75 mb-80">
+<div class="text-center margin-auto mb-80" style="max-width: 776px">
 <h1 class="fs-32 lh-32 mb-24">Content and layout, kept in step.</h1>
 <p><a href="https://epiccss.com" class="clr-underline">Epic CSS</a> supplies the utility classes, and Eleventy builds pages from content and shared templates. <a href="https://github.com/jeremyfaucher/epic-css-11ty-theme" class="clr-underline">Clone the Epic CSS 11ty theme</a> to explore the structure and adapt the sample pages.</p>
 </div>
-<div class="container flex flex-col md-flex-row gap-40 items-start mb-80">
+<div class="container grid grid-md-1fr-1fr gap-40 items-start mb-80">
 {%- for post in collections.blog | reverse | limit_latest(1) -%}
   {% include 'post-latest.njk' %}
 {%- endfor -%}
 </div>
 </section>
 <section class="mb-80">
-<div class="md-w-75">
+<div style="max-width: 776px">
 <h2 class="fs-24 lh-24 mb-24">Give shared content a clear home.</h2>
 <p>Category records keep names, URLs, collection names, introductions and landing-page metadata together. The listing, sidebar and breadcrumb templates read that shared data, so a category does not need a separate rendering branch in each template.</p>
 <p>The blog layout places a flexible post list beside a fixed-width category sidebar on wider screens. On smaller screens the sidebar follows the posts. The introduction sits above both columns, giving the page a clear starting point.</p>
@@ -24,7 +24,7 @@ tag: home-page
 <section class="mb-80">
 <h2 class="mb-2">Recent Blog Posts</h2>
 <p class="mb-24">Notes on shared templates, responsive layouts and visual design.</p>
-<div class="grid grid-col-2 gap-32">
+<div class="grid grid-md-1fr-1fr gap-32">
 {%- for post in collections.blog | reverse | limit(5) -%}
   {% include 'post-summary.njk' %}
 {%- endfor -%}

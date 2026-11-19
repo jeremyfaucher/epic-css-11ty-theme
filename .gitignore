@@ -6,8 +6,10 @@ node_modules
 _site
 backups
 
-# local maintenance scripts
-scripts/
+# Local-only maintainer automation; consumer scripts/ folders remain available.
+/scripts-dev/
+AGENTS.md
+/DEMO-COPY.md
 
 # secrets and errors
 .env
