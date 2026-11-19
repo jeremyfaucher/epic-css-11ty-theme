@@ -170,7 +170,7 @@ body {
   font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.6rem;
-  color: var(--clr-body, #ffffff);
+  color: var(--clr-body, #e8edf5);
   margin: 0px;
 }
 
@@ -186,7 +186,7 @@ h1, h2, h3, h4, h5, h6 {
 
 a {
   text-decoration: none;
-  color: var(--clr-body, #ffffff);
+  color: var(--clr-body, #e8edf5);
 }
 
 p a:not(.btn):not(nav a),
@@ -265,7 +265,7 @@ ul.list-none {
 }
 
 main a {
-  color: var(--clr-body, #ffffff);
+  color: var(--clr-body, #e8edf5);
 }
 main a:hover {
   color: var(--clr-primary, #4f9eea);
@@ -396,7 +396,7 @@ pre code {
 
 :root {
   --btn-primary-bg: #4f9eea;
-  --clr-body: #ffffff;
+  --clr-body: #e8edf5;
   --clr-body-bg: #0f172a;
   --clr-primary: #4f9eea;
   --clr-primary-light: #93c5fd;

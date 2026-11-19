@@ -23,7 +23,7 @@ $palette-name: "Harbor" !default;
 // PRESETS — eight semantic roles; "white" always stays white.
 $palettes: (
   "Harbor": (
-    body: #ffffff, body-bg: #0f172a,
+    body: #e8edf5, body-bg: #0f172a,
     primary: #4f9eea, primary-light: #93c5fd, primary-bg: #1e293b,
     secondary: #94a3b8, secondary-bg: #1c1f2c, "white": #ffffff
   ),
@@ -33,9 +33,9 @@ $palettes: (
     secondary: #c3bfd0, secondary-bg: #282731, "white": #ffffff
   ),
   "Neon": (
-    body: #ffffff, body-bg: #000000,
-    primary: #ff7956, primary-light: #ffb39d, primary-bg: #202020,
-    secondary: #63dacb, secondary-bg: #282828, "white": #ffffff
+    body: #eee9e6, body-bg: #000000,
+      primary: #ff7956, primary-light: #ffb39d, primary-bg: #202020,
+      secondary: #63dacb, secondary-bg: #282828, "white": #ffffff
   )
 );
 

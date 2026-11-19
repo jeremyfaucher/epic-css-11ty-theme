@@ -162,7 +162,8 @@ $palette-name: "Harbor" !default; // Or "Dusk" or "Neon"
 ```
 
 Harbor (default blue), Dusk (charcoal/lavender) and Neon (black/coral/teal) use the
-corresponding workshop dark colors as single-palette choices. The theme has no
+corresponding workshop dark palettes as single-palette choices. Harbor uses a
+cool off-white for body text. The theme has no
 runtime light/dark toggle, saved-preference script or theme attribute switching.
 Its `$color-modes` setting stays empty. The optional paired-mode demonstration
 belongs to the workshop; it is not imported here.
